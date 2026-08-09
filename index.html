@@ -3,95 +3,115 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mi Carrera - Simulador de Futbolista</title>
+  <title>Mi Carrera - Juego de Fútbol</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <div class="container">
+    
     <div id="creation-screen" class="card">
-      <h1>Crea tu Futbolista</h1>
-      <p>Comienza tu trayectoria hacia la élite del fútbol mundial.</p>
+      <h1>⚽ Crear Futbolista</h1>
       
       <form id="creation-form">
         <div class="form-group">
-          <label for="player-name">Nombre completo:</label>
-          <input type="text" id="player-name" required placeholder="Ej. Mateo Silva">
+          <label for="player-name">Nombre o Apodo:</label>
+          <input type="text" id="player-name" placeholder="Ej. CR7 / Messi" required>
+        </div>
+
+        <div class="form-group">
+          <label for="player-number">Dorsal / Número (1-99):</label>
+          <input type="number" id="player-number" min="1" max="99" value="10" required>
+        </div>
+
+        <div class="form-group">
+          <label for="player-country">País / Nacionalidad:</label>
+          <select id="player-country">
+            <option value="Argentina 🇦🇷">Argentina 🇦🇷</option>
+            <option value="España 🇪🇸">España 🇪🇸</option>
+            <option value="México 🇲🇽">México 🇲🇽</option>
+            <option value="Colombia 🇨🇴">Colombia 🇨🇴</option>
+            <option value="Chile 🇨🇱">Chile 🇨🇱</option>
+            <option value="Brasil 🇧🇷">Brasil 🇧🇷</option>
+            <option value="Uruguay 🇺🇾">Uruguay 🇺🇾</option>
+            <option value="Costa Rica 🇨🇷">Costa Rica 🇨🇷</option>
+            <option value="Inglaterra 🏴󠁧󠁢󠁥󠁮󠁧󠁿">Inglaterra 🏴󠁧󠁢󠁥󠁮󠁧󠁿</option>
+            <option value="Francia 🇫🇷">Francia 🇫🇷</option>
+            <option value="Italia 🇮🇹">Italia 🇮🇹</option>
+            <option value="Alemania 🇩🇪">Alemania 🇩🇪</option>
+            <option value="Portugal 🇵🇹">Portugal 🇵🇹</option>
+            <option value="Estados Unidos 🇺🇸">Estados Unidos 🇺🇸</option>
+            <option value="Otro 🌐">Otro 🌐</option>
+          </select>
         </div>
 
         <div class="form-group">
           <label for="player-pos">Posición:</label>
           <select id="player-pos">
-            <option value="DEL">Delantero (DEL)</option>
-            <option value="MCO">Centrocampista (MCO)</option>
-            <option value="DFI">Defensa (DFI)</option>
-            <option value="POR">Portero (POR)</option>
+            <option value="Delantero">Delantero (DEL)</option>
+            <option value="Mediocampista">Mediocampista (MC)</option>
+            <option value="Defensa">Defensa (DFC)</option>
+            <option value="Portero">Portero (POR)</option>
           </select>
         </div>
 
-        <button type="submit" class="btn btn-primary">Iniciar Carrera</button>
+        <button type="submit" class="btn btn-primary">¡Comenzar Carrera!</button>
       </form>
     </div>
 
     <div id="game-screen" class="hidden">
-      <header class="stats-panel">
-        <div class="stat-box">
-          <span class="label">Jugador</span>
-          <span id="stat-name" class="value">-</span>
-        </div>
-        <div class="stat-box">
-          <span class="label">Edad / Pos</span>
-          <span id="stat-age-pos" class="value">-</span>
-        </div>
-        <div class="stat-box highlight">
-          <span class="label">Media (OVR)</span>
-          <span id="stat-ovr" class="value">-</span>
-        </div>
-        <div class="stat-box">
-          <span class="label">Club</span>
-          <span id="stat-club" class="value">-</span>
-        </div>
-        <div class="stat-box">
-          <span class="label">Liga</span>
-          <span id="stat-league" class="value">-</span>
-        </div>
-        <div class="stat-box">
-          <span class="label">Valor</span>
-          <span id="stat-value" class="value">-</span>
-        </div>
-        <div class="stat-box">
-          <span class="label">Energía</span>
-          <span id="stat-energy" class="value">-</span>
-        </div>
-      </header>
-
-      <main class="main-content">
-        <section class="card">
-          <h2>Semana <span id="week-counter">1</span> (Año <span id="year-counter">1</span>)</h2>
-          <div id="event-log" class="log-container">
-            <p>¡Bienvenido a tu nueva carrera profesional!</p>
+      
+      <div class="player-card">
+        <div class="jersey-box">
+          <div class="jersey">
+            <span id="card-number" class="jersey-number">10</span>
+            <span id="card-name" class="jersey-name">JUGADOR</span>
           </div>
-        </section>
+        </div>
+        <div class="player-info">
+          <h2 id="info-name">Nombre</h2>
+          <p class="subtitle"><span id="info-country">País</span> • <span id="info-pos">Posición</span></p>
+          <div class="ovr-badge">Media: <strong id="info-ovr">65</strong></div>
+        </div>
+      </div>
 
-        <section class="actions-card">
-          <h3>Acciones Disponibles</h3>
-          <div class="action-buttons">
-            <button id="btn-play" class="btn btn-action">⚽ Jugar Partido / Avanzar Semana</button>
-            <button id="btn-train" class="btn btn-secondary">🏋️ Entrenar (+OVR, -Energía)</button>
-            <button id="btn-rest" class="btn btn-secondary">💤 Descansar (+Energía)</button>
-          </div>
-        </section>
+      <div class="team-panel">
+        <div>
+          <span class="label">Equipo Actual:</span>
+          <h3 id="info-team">Equipo</h3>
+        </div>
+        <div>
+          <span class="label">Liga:</span>
+          <p id="info-league" class="league-tag">Liga</p>
+        </div>
+        <div>
+          <span class="label">Valor de Mercado:</span>
+          <p id="info-value" class="value-tag">$0</p>
+        </div>
+      </div>
 
-        <section id="transfers-section" class="card hidden">
-          <h3 class="transfer-heading">🚨 Oferta de Fichaje Recibida</h3>
-          <div id="transfer-offer-details"></div>
-          <div class="transfer-buttons">
-            <button id="btn-accept-offer" class="btn btn-success">Aceptar Oferta</button>
-            <button id="btn-reject-offer" class="btn btn-danger">Rechazar</button>
-          </div>
-        </section>
-      </main>
+      <div class="card">
+        <div id="event-log" class="log-box">
+          <p>🏁 ¡Tu carrera profesional ha comenzado!</p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="btn-play" class="btn btn-play">⚽ Jugar / Avanzar</button>
+        <button id="btn-train" class="btn btn-secondary">🏋️ Entrenar (+Media)</button>
+      </div>
+
+      <div id="transfer-modal" class="card transfer-card hidden">
+        <h3>🚨 ¡Oferta de Fichaje Recibida!</h3>
+        <p id="transfer-desc">Un equipo quiere contratarte.</p>
+        <div class="transfer-buttons">
+          <button id="btn-accept" class="btn btn-success">Aceptar y Fichar</button>
+          <button id="btn-reject" class="btn btn-danger">Rechazar</button>
+        </div>
+      </div>
+
     </div>
+
   </div>
 
   <script src="script.js"></script>
