@@ -1,36 +1,22 @@
-:root {
-  --bg-color: #0f172a;
-  --card-bg: #1e293b;
-  --text-main: #f8fafc;
-  --text-muted: #94a3b8;
-  --primary: #10b981;
-  --primary-hover: #059669;
-  --secondary: #3b82f6;
-  --secondary-hover: #2563eb;
-  --danger: #ef4444;
-  --accent: #f59e0b;
-  --border: #334155;
-}
-
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-family: 'Segoe UI', Arial, sans-serif;
 }
 
 body {
-  background-color: var(--bg-color);
-  color: var(--text-main);
+  background-color: #0b132b;
+  color: #ffffff;
   display: flex;
   justify-content: center;
-  min-height: 100vh;
   padding: 15px;
+  min-height: 100vh;
 }
 
 .container {
   width: 100%;
-  max-width: 900px;
+  max-width: 500px;
 }
 
 .hidden {
@@ -38,15 +24,15 @@ body {
 }
 
 .card {
-  background-color: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: 12px;
+  background: #1c2541;
   padding: 20px;
-  margin-bottom: 20px;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+  border-radius: 12px;
+  margin-bottom: 15px;
+  border: 1px solid #3a506b;
 }
 
 h1, h2, h3 {
+  text-align: center;
   margin-bottom: 15px;
 }
 
@@ -58,128 +44,154 @@ h1, h2, h3 {
 .form-group label {
   display: block;
   margin-bottom: 5px;
-  color: var(--text-muted);
+  color: #48cae4;
+  font-size: 0.9rem;
 }
 
 .form-group input, .form-group select {
   width: 100%;
-  padding: 10px;
-  border-radius: 6px;
-  border: 1px solid var(--border);
-  background-color: var(--bg-color);
-  color: var(--text-main);
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #3a506b;
+  background: #0b132b;
+  color: #fff;
   font-size: 1rem;
 }
 
 /* Botones */
 .btn {
-  padding: 12px 20px;
+  width: 100%;
+  padding: 12px;
   border: none;
   border-radius: 8px;
   font-weight: bold;
-  cursor: pointer;
-  transition: background-color 0.2s, transform 0.1s;
   font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.1s;
 }
 
 .btn:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
 }
 
-.btn-primary { background-color: var(--primary); color: white; width: 100%; }
-.btn-primary:hover { background-color: var(--primary-hover); }
+.btn-primary { background: #00b4d8; color: #fff; }
+.btn-play { background: #0077b6; color: #fff; font-size: 1.1rem; padding: 15px; }
+.btn-secondary { background: #5bc0be; color: #0b132b; }
+.btn-success { background: #38b000; color: #fff; }
+.btn-danger { background: #d90429; color: #fff; }
 
-.btn-action { background-color: var(--primary); color: white; font-size: 1.1rem; }
-.btn-action:hover { background-color: var(--primary-hover); }
-
-.btn-secondary { background-color: var(--secondary); color: white; }
-.btn-secondary:hover { background-color: var(--secondary-hover); }
-
-.btn-success { background-color: var(--primary); color: white; }
-.btn-danger { background-color: var(--danger); color: white; }
-
-/* Dashboard de Estadísticas */
-.stats-panel {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
-  gap: 10px;
-  margin-bottom: 20px;
+/* Tarjeta del Jugador y Camiseta */
+.player-card {
+  background: linear-gradient(135deg, #1c2541, #3a506b);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 15px;
+  border: 2px solid #48cae4;
 }
 
-.stat-box {
-  background-color: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 10px;
+.jersey-box {
+  width: 90px;
+  height: 100px;
+  background: #d90429;
+  border-radius: 10px 10px 4px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+  border: 2px solid #fff;
+}
+
+.jersey {
   text-align: center;
 }
 
-.stat-box.highlight {
-  border-color: var(--accent);
-}
-
-.stat-box .label {
+.jersey-number {
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: #ffffff;
   display: block;
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  text-transform: uppercase;
+  line-height: 1;
 }
 
-.stat-box .value {
-  font-size: 1rem;
+.jersey-name {
+  font-size: 0.65rem;
   font-weight: bold;
-  margin-top: 4px;
-  display: block;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
 
-/* Consola de Log */
-.log-container {
-  background-color: var(--bg-color);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 15px;
-  height: 180px;
-  overflow-y: auto;
-  font-size: 0.95rem;
-  line-height: 1.5;
+.player-info {
+  flex: 1;
 }
 
-.log-container p {
+.player-info h2 {
+  text-align: left;
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.subtitle {
+  font-size: 0.85rem;
+  color: #caf0f8;
   margin-bottom: 8px;
-  border-bottom: 1px solid rgba(255,255,255,0.05);
-  padding-bottom: 4px;
 }
 
-/* Acciones */
-.actions-card {
-  background-color: var(--card-bg);
-  border: 1px solid var(--border);
+.ovr-badge {
+  display: inline-block;
+  background: #00b4d8;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+}
+
+/* Panel de Equipo */
+.team-panel {
+  background: #1c2541;
+  padding: 15px;
   border-radius: 12px;
-  padding: 20px;
-  margin-bottom: 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #3a506b;
 }
 
-.action-buttons {
+.label { font-size: 0.75rem; color: #90e0ef; }
+.league-tag { font-size: 0.9rem; font-weight: bold; }
+.value-tag { font-size: 0.9rem; color: #38b000; font-weight: bold; }
+
+/* Log de Eventos */
+.log-box {
+  height: 120px;
+  overflow-y: auto;
+  font-size: 0.85rem;
   display: flex;
-  flex-direction: column;
+  flex-direction: column-reverse;
+}
+
+.log-box p {
+  padding: 5px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.actions {
+  display: flex;
   gap: 10px;
 }
 
-.transfer-heading {
-  color: var(--accent);
+.transfer-card {
+  border: 2px solid #ffb703;
+  background: #023e8a;
+  text-align: center;
 }
 
 .transfer-buttons {
   display: flex;
   gap: 10px;
-  margin-top: 15px;
-}
-
-@media (min-width: 600px) {
-  .action-buttons {
-    flex-direction: row;
-  }
-  .action-buttons .btn {
-    flex: 1;
-  }
+  margin-top: 10px;
 }
