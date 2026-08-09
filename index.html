@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Carrera - Simulador de Futbolista</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <div id="creation-screen" class="card">
+      <h1>Crea tu Futbolista</h1>
+      <p>Comienza tu trayectoria hacia la élite del fútbol mundial.</p>
+      
+      <form id="creation-form">
+        <div class="form-group">
+          <label for="player-name">Nombre completo:</label>
+          <input type="text" id="player-name" required placeholder="Ej. Mateo Silva">
+        </div>
+
+        <div class="form-group">
+          <label for="player-pos">Posición:</label>
+          <select id="player-pos">
+            <option value="DEL">Delantero (DEL)</option>
+            <option value="MCO">Centrocampista (MCO)</option>
+            <option value="DFI">Defensa (DFI)</option>
+            <option value="POR">Portero (POR)</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Iniciar Carrera</button>
+      </form>
+    </div>
+
+    <div id="game-screen" class="hidden">
+      <header class="stats-panel">
+        <div class="stat-box">
+          <span class="label">Jugador</span>
+          <span id="stat-name" class="value">-</span>
+        </div>
+        <div class="stat-box">
+          <span class="label">Edad / Pos</span>
+          <span id="stat-age-pos" class="value">-</span>
+        </div>
+        <div class="stat-box highlight">
+          <span class="label">Media (OVR)</span>
+          <span id="stat-ovr" class="value">-</span>
+        </div>
+        <div class="stat-box">
+          <span class="label">Club</span>
+          <span id="stat-club" class="value">-</span>
+        </div>
+        <div class="stat-box">
+          <span class="label">Liga</span>
+          <span id="stat-league" class="value">-</span>
+        </div>
+        <div class="stat-box">
+          <span class="label">Valor</span>
+          <span id="stat-value" class="value">-</span>
+        </div>
+        <div class="stat-box">
+          <span class="label">Energía</span>
+          <span id="stat-energy" class="value">-</span>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <section class="card">
+          <h2>Semana <span id="week-counter">1</span> (Año <span id="year-counter">1</span>)</h2>
+          <div id="event-log" class="log-container">
+            <p>¡Bienvenido a tu nueva carrera profesional!</p>
+          </div>
+        </section>
+
+        <section class="actions-card">
+          <h3>Acciones Disponibles</h3>
+          <div class="action-buttons">
+            <button id="btn-play" class="btn btn-action">⚽ Jugar Partido / Avanzar Semana</button>
+            <button id="btn-train" class="btn btn-secondary">🏋️ Entrenar (+OVR, -Energía)</button>
+            <button id="btn-rest" class="btn btn-secondary">💤 Descansar (+Energía)</button>
+          </div>
+        </section>
+
+        <section id="transfers-section" class="card hidden">
+          <h3 class="transfer-heading">🚨 Oferta de Fichaje Recibida</h3>
+          <div id="transfer-offer-details"></div>
+          <div class="transfer-buttons">
+            <button id="btn-accept-offer" class="btn btn-success">Aceptar Oferta</button>
+            <button id="btn-reject-offer" class="btn btn-danger">Rechazar</button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
